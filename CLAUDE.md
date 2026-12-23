@@ -26,6 +26,8 @@ Boggle Party is a real-time multiplayer Boggle game in Spanish. Players find wor
 
 **IMPORTANT: Use `pnpm` for all package management - never npm.**
 
+**Toolchain versions are pinned:** Node.js `26.15.0` (`.nvmrc`, `engines`, Dockerfiles pinned by digest) and pnpm `12.29.0` (`packageManager`). `pnpm-workspace.yaml` sets `minimumReleaseAge: 10080`, so pnpm only resolves package versions published at least 7 days ago. Always commit `pnpm-lock.yaml`; images install with `--frozen-lockfile`. For an urgent security fix younger than 7 days, temporarily list it under `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`.
+
 ```bash
 # Local development (outside Docker)
 pnpm dev              # Start development server
@@ -75,7 +77,7 @@ docker compose down -v
 
 **Services:**
 - `web` - Next.js application on port 3000
-- `websocket` - Socket.io server on ports 3001 (HTTP API) and 3002 (WebSocket)
+- `websocket` - Socket.io server on ports 3001 (HTTP API) and 3002 (WebSocket); built from the repository root with `websocket-server/Dockerfile` so it uses the workspace lockfile
 - `db` - PostgreSQL 16 on port 5432
 
 ## Package Manager

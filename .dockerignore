@@ -1,10 +1,11 @@
-# Dependencies
-node_modules
+# Dependencies (any workspace package)
+**/node_modules
 .pnpm-store
 
-# Next.js build output
+# Build output
 .next
 out
+websocket-server/dist
 
 # Environment files (will be injected in container)
 .env.local
@@ -26,6 +27,10 @@ coverage
 .nyc_output
 
 # Misc
+# Patterns are anchored to the build-context root; cover nested workspace packages too
+websocket-server/.env*
+**/*.log
+**/.DS_Store
 *.log
 .DS_Store
 *.tsbuildinfo

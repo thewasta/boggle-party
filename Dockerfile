@@ -1,9 +1,9 @@
-# Use the official Node.js 22 Alpine image as base
-FROM node:22-alpine AS base
+# Node.js 26 LTS (Alpine), pinned by version and digest for reproducible builds
+FROM node:26.15.0-alpine@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3 AS base
 
-# Install wget for healthchecks and pnpm globally
+# Install wget for healthchecks and pnpm pinned to package.json "packageManager"
 RUN apk add --no-cache wget libc6-compat && \
-    npm install -g pnpm@11.5.1
+    npm install -g pnpm@12.29.0
 
 # Install dependencies only when needed
 FROM base AS deps

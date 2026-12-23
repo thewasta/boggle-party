@@ -5,3 +5,9 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+# Only resolve package versions published at least 7 days ago (in minutes).
+# Guards against adopting a freshly published, possibly compromised release.
+minimumReleaseAge: 10080
+# Emergency path for an urgent security fix younger than 7 days: list the exact
+# package under `minimumReleaseAgeExclude` (e.g. `- next@16.5.4`), install, and
+# remove the entry once the release is 7 days old.
