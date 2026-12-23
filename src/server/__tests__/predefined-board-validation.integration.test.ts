@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeAll } from "vitest";
-import { roomsManager } from "../../rooms-manager";
-import { initPredefinedBoards } from "../../predefined-boards";
-import { PREDEFINED_BOARDS_6X6 } from "../../predefined-boards-data";
-import { validateWord } from "../../word-validator";
+import { roomsManager } from "../rooms-manager";
+import { initPredefinedBoards } from "../predefined-boards";
+import { PREDEFINED_BOARDS_6X6 } from "../predefined-boards-data";
+import { validateWord } from "../word-validator";
 
 describe("Word validation on predefined board 6x6 #20", () => {
   beforeAll(async () => {
