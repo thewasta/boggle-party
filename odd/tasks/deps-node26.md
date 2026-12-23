@@ -19,7 +19,7 @@ Workers read until `## Log`.
 - T3 [S2,S3,S4] websocket majors: zod 3 → 4, express 4 → 5 (+@types/express 5), tsup 9. — commit: (see git log "feat(websocket): upgrade") — DONE
 - T4 [S2,S3,S4] test stack: vitest 5, @vitest/ui 5, @vitejs/plugin-react 6, jsdom 31, @testing-library/jest-dom 8. — commit: (see git log "test: upgrade") — DONE
 - T5 [S2,S3,S4] UI deps: framer-motion 15, lucide-react 1.x; visual check. — commit: (see git log "feat(ui): upgrade") — DONE
-- T6 [S2,S3] typescript: newest compatible major (7 → 6 → 5 fallback by build evidence). — commit: (see git log "build: upgrade to TypeScript 7.0.2") — DONE
+- T6 [S2,S3] typescript: newest compatible major (7 → 6 → 5 fallback by build evidence). — commit: 5d8f0f0 + R3-002 note — DONE
 
 ## Log
 
@@ -59,3 +59,6 @@ Si necesitas que levante Docker, pídemelo antes de iniciar y así podemos proba
 - L25 (user decision): native review for T5 commit 8c002f6 declined by the user for this candidate (no lineage created). T5 evidence remains L24.
 - L26 (evidence T6, worker my08svhi): typescript 7.0.2 (2026-07-08; 7.1.2 from 2026-12-17 too new, no stable 7.1.0/7.1.1) passes in both packages: next build exit 0 with "Running TypeScript … Finished" and a deliberate TS2322 probe makes the build fail (type-check really runs); root `tsc --noEmit` 0 errors on 5.9.3 and 7.0.2; websocket type-check/build/test 8/8 OK; vitest failing set = baseline; audit 0. Supersedes L23's expectation. Open point: typescript 7 ships only the `tsc` bin (no `tsserver`), so editor integrations relying on tsserver (WebStorm) depend on native TS 7 language-server support → user decision.
 - L27 (user decision): "TypeScript 7.0.2" chosen for both packages, accepting that the IDE must support the native TS 7 language server.
+- L28 (T6 review + final build): lineage review-a61b26d410e948ee approved. R3-001 (TS 7 native binary inside the musl images) answered: final images built from 5d8f0f0; in the web builder stage (Alpine 3.25.1) `tsc --version` = 7.0.2 via @typescript/typescript-linux-x64 (static binary, runs on musl), `tsc --noEmit` 0 errors and a deliberate probe yields TS2322 → type-check runs in the image. R3-002: comment in websocket-server/tsup.config.ts forbidding dts/experimentalDts with TS 7.
+- L29 (evidence final Docker build, Docker 29.7.2): boggle-ws:final node v26.15.0 67.3 MB, deps express 5.3.0 / socket.io 4.8.4 / zod 4.6.7 only; /health healthy, valid /emit 200 {"success":true,"deliveredTo":0}, invalid /emit 400, socket.io polling handshake OK. boggle-web:final node v26.15.0 136.6 MB, GET / 200, /api/health degraded (no DB, expected). boggle-dev:final node v26.15.0, pnpm 12.29.0.
+- L30 (slice): commits on chore/deps-node26 passed the ~400 authored-line slice at 5d8f0f0 (403 lines, lockfiles excluded); delivery shape (single PR vs chained) is the user's choice at publishing time.
