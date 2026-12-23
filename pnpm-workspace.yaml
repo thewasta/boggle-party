@@ -5,3 +5,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+# Only resolve package versions published at least 7 days ago (in minutes).
+# Guards against adopting a freshly published, possibly compromised release.
+minimumReleaseAge: 10080

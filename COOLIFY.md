@@ -178,7 +178,8 @@ Coolify can be configured to restart containers based on health checks.
 
 ### Build Fails
 
-- Ensure `node:22-alpine` is available in your registry
+- Ensure `node:26.15.0-alpine` (pinned by digest in the Dockerfiles) is available in your registry
+- The websocket image builds from the repository root: `docker build -f websocket-server/Dockerfile .`
 - Check that `pnpm-lock.yaml` is committed
 - Verify build logs in Coolify
 
@@ -237,7 +238,7 @@ For production:
 - [ ] Enable SSL/TLS for all connections
 - [ ] Restrict Pusher allowed origins
 - [ ] Set up firewall rules in Coolify
-- [ ] Regularly update base images (node:22-alpine, postgres:16-alpine)
+- [ ] Regularly update base images (node:26.15.0-alpine, postgres:16-alpine) and their pinned digests
 - [ ] Monitor logs for suspicious activity
 
 ## Cost Optimization

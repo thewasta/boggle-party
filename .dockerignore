@@ -1,10 +1,11 @@
-# Dependencies
-node_modules
+# Dependencies (any workspace package)
+**/node_modules
 .pnpm-store
 
-# Next.js build output
+# Build output
 .next
 out
+websocket-server/dist
 
 # Environment files (will be injected in container)
 .env.local
