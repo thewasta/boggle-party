@@ -19,6 +19,7 @@ This method uses `docker-compose.prod.yml` and runs both the web application and
 1. In Coolify, click **+ New Resource** > **Docker Compose**
 2. Select your Git repository and branch
 3. Set the **Docker Compose Path** to `docker-compose.prod.yml`
+4. Keep the **Base Directory** at the repository root (`/`). Both images build from the root so they share `pnpm-lock.yaml`; the websocket service uses `context: .` with `dockerfile: websocket-server/Dockerfile`
 
 #### Step 2: Configure Environment Variables
 
@@ -101,6 +102,7 @@ NEXT_PUBLIC_PUSHER_CLUSTER=<your_pusher_cluster>
 1. Click **+ New Resource** > **Dockerfile**
 2. Set **Dockerfile Path** to `Dockerfile`
 3. Configure environment variables as shown in Option B
+4. For the websocket service, use a separate resource with **Base Directory** `/` (repository root) and **Dockerfile Path** `websocket-server/Dockerfile`. Building from the `websocket-server/` directory no longer works: the image needs the workspace lockfile at the root
 
 ## Post-Deployment Setup
 

@@ -27,6 +27,10 @@ coverage
 .nyc_output
 
 # Misc
+# Patterns are anchored to the build-context root; cover nested workspace packages too
+websocket-server/.env*
+**/*.log
+**/.DS_Store
 *.log
 .DS_Store
 *.tsbuildinfo
